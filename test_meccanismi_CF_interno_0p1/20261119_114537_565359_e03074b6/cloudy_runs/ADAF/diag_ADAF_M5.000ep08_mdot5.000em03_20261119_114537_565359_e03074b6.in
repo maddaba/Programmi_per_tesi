@@ -1,0 +1,13 @@
+title Test meccanismi ADAF, M=5.000000e+08, mdot=5.000000e-03
+table SED "diag_ADAF_M5.000ep08_mdot5.000em03_20261119_114537_565359_e03074b6.sed"
+luminosity total 42.343403085
+radius 18.0000
+hden 10.0000
+stop column density 23.0000
+covering factor 0.100000
+iterate
+save last lines intensity "diag_ADAF_M5.000ep08_mdot5.000em03_20261119_114537_565359_e03074b6.intrinsic.int" column all
+save last lines intensity "diag_ADAF_M5.000ep08_mdot5.000em03_20261119_114537_565359_e03074b6.emergent.int" emergent column all
+save last lines labels "diag_ADAF_M5.000ep08_mdot5.000em03_20261119_114537_565359_e03074b6.labels"
+database print
+print citation

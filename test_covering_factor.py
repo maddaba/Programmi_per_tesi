@@ -29,7 +29,7 @@ TEST_DIR.mkdir(parents=True, exist_ok=True)
 # Una sola combinazione di massa e mdot
 TEST_MASS = 1e8
 TEST_MDOT = 0.1
-TEST_CFS = [0.1, 0.2]
+TEST_CFS = [0.1,0.2]
 
 # Genera una sola volta la SED
 nu, lnu, _, info = build_unified_spectrum(

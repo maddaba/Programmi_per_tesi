@@ -19,7 +19,7 @@ CLOUDY_EXE = Path('/home/maddaba/c25.00/source/cloudy.exe')
 OUTPUT_DIR = ROOT / 'griglia_cloudy_runs'
 RESULT_FILE = ROOT / 'luminosita_teoriche_BLR.txt'
 MASSES = [1e8, 5e8, 1e9]  # masse solari
-MDOTS = [1e-3, 5e-2, 5e-1, 1e-1]  # dimensionless
+MDOTS = [5e-3,1e-3, 5e-2, 5e-1]  # dimensionless
 LOG_N_H = 10.0
 LOG_RADIUS = 18.0
 LOG_COLUMN = 23.0
@@ -31,17 +31,17 @@ APPLY_CF_TO_INTENSITY = False          #SEMBRA SIA GI° PRESENTE FACENDO TEST !!
 # Ogni riga e' una singola transizione, non un blend automatico.
 # Le lunghezze sono in Angstrom, ricercate entro una tolleranza esplicita.
 LINES = {
-    'Halpha': ('H', 1, 6564.0),
-    'Hbeta': ('H', 1, 4861.0),
-    'Hdelta': ('H', 1, 4102.0),
-    'CIII': ('C', 3, 1909.0),
-    'CIV': ('C', 4, 1549.0),     ######################################################ERRORE 1549.0   ma in realtà era giusto e poi messo tolleranza a 0.001 --> mi da corretto ma luminosità viene 0
-    'HeII': ('He', 2, 228.855),   ######################################################ERRORE 228.85  --> ok se messo a 228.855 e tolleranza 0.001
-    'MgII': ('Mg', 2, 2798.0),   ######################################################ERRORE 2798.0  --> ok se messo a 2798 e tolleranza 0.001
+    'Halpha': ('H', 1, 6562.80),
+    'Hbeta': ('H', 1, 4861.32),
+    'Hdelta': ('H', 1, 4101.73),
+    'CIII': ('C', 3, 1908.73),
+    'CIV': ('Blnd', 0, 1549.0,),     ######################################################ERRORE 1549.0   ma in realtà era giusto e poi messo tolleranza a 0.001 --> mi da corretto ma luminosità viene 0
+    'HeII': ('He', 2, 1640.41),   ######################################################ERRORE 228.85  --> ok se messo a 228.855 e tolleranza 0.001
+    'MgII': ('Blnd', 0, 2798.0),   ######################################################ERRORE 2798.0  --> ok se messo a 2798 e tolleranza 0.001
 }
-# I valori richiesti sono approssimati: NON selezionare un multipletto ambiguo    #RIVEDERE
-TOLERANCE_A = {'Halpha': 2.0, 'Hbeta': 1.0, 'Hdelta': 1.0,
-               'CIII': 0.5, 'CIV': 0.001, 'HeII': 0.001, 'MgII': 0.001}    # PRIMA ERANO :HeII=0.2, MgII=3.0, CIV=1.0
+# I valori richiesti sono approssimati: NON selezionare un multipletto ambiguo    
+TOLERANCE_A = {'Halpha':0.001, 'Hbeta': 0.001, 'Hdelta': 0.001,
+               'CIII': 0.001, 'CIV': 0.001, 'HeII': 0.001, 'MgII': 0.001}    
 
 CFG = {
     'eta': 0.083, 'Nr': 80, 'Nnu_ss': 120,
@@ -1110,50 +1110,131 @@ def save_sed(nu, lnu, path):
     return lint
 
 
+
 def parse_intensita_cloudy(path):
     text = path.read_text(errors='replace')
+
     if not text or 'per unit inner area' not in text.splitlines()[0].lower():
         raise ValueError(f'Unita del file .int non verificate: {path}')
+
     if 'begin emission lines' not in text.lower():
         raise ValueError('Manca begin emission lines nel file .int')
-    text = re.split(r'begin emission lines', text, flags=re.I)[-1]
+
+    text = re.split(
+        r'begin emission lines', text, flags=re.I
+    )[-1]
+
     rows = []
-    # L'etichetta CLOUDY puo' contenere descrittori come Inwd, Coll, ecc.
-    pat = re.compile(r'^\s*([A-Za-z]{1,2})\s+(\d+)\s+(.*?)\s+(\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?[Amun])\s+([+-]?\d+(?:\.\d*)?(?:[Ee][+-]?\d+)?)\s*$')
+
+    pat = re.compile(
+        r'^\s*([A-Za-z]{1,2})\s+(\d+)\s+(.*?)\s+'
+        r'(\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?[Amun])\s+'
+        r'([+-]?\d+(?:\.\d*)?(?:[Ee][+-]?\d+)?)\s*$'
+    )
+
+    # Riconosce la voce autonoma Blnd 1549.00A e .....
+    pat_blend = re.compile(
+        r'^\s*Blnd\s+(1549\.00|2798\.00)A\s+'
+        r'([+-]?\d+(?:\.\d*)?(?:[Ee][+-]?\d+)?)\s*$'
+    )
+
     for raw in text.splitlines():
+
+        # Prima cerca il blend CIV
+        m_blend = pat_blend.match(raw)
+
+        if m_blend:
+            rows.append((
+                'Blnd',
+                0,
+                float(m_blend.group(1)),
+                float(m_blend.group(2)),
+                'Blnd'
+            ))
+            continue
+
+        # Poi legge le normali righe ioniche
         m = pat.match(raw)
+
         if not m:
             continue
+
         element, stage, descriptor, wave, intensity = m.groups()
-        # Accettiamo soltanto la riga totale senza etichette componenti.
+
+        # Mantiene solo le righe senza descrittore
         if descriptor.strip():
             continue
+
         unit = wave[-1]
         wavelength = float(wave[:-1])
-        if unit == 'm':  # micron
+
+        if unit in ('m', 'u'):
             wavelength *= 1e4
-        elif unit == 'u':  # micron, in alcune configurazioni
-            wavelength *= 1e4
-        elif unit == 'n':  # nm
+        elif unit == 'n':
             wavelength *= 10
         elif unit != 'A':
             continue
-        rows.append((element.capitalize(), int(stage), wavelength, float(intensity)))
+
+        rows.append((
+            element.capitalize(),
+            int(stage),
+            wavelength,
+            float(intensity),
+            ''
+        ))
+
     if not rows:
-        raise ValueError(f'Nessuna riga totale riconosciuta in {path}')
-    return pd.DataFrame(rows, columns=['element', 'stage', 'wavelength_A', 'I_area'])
+        raise ValueError(
+            f'Nessuna riga totale riconosciuta in {path}'
+        )
+
+    return pd.DataFrame(
+        rows,
+        columns=[
+            'element',
+            'stage',
+            'wavelength_A',
+            'I_area',
+            'descriptor'
+        ]
+    )
 
 
-def extract_line(df, name, specification):                         ##########################################################
-    elem, stage, wavelength = specification            # Element, stage, wavelength
-    candidates = df[(df.element == elem) & (df.stage == stage)].copy()
-    candidates['delta_A'] = abs(candidates.wavelength_A - wavelength)  # Compute the absolute difference in wavelength
-    candidates = candidates[candidates.delta_A <= TOLERANCE_A[name]]
+
+def extract_line(df, name, specification):
+
+    elem, stage, wavelength = specification
+
+    # Seleziona elemento e stadio ionico
+    candidates = df[
+        (df.element == elem) &
+        (df.stage == stage)
+    ].copy()
+
+    # Calcola la distanza dalla lunghezza d'onda richiesta
+    candidates['delta_A'] = abs(
+        candidates.wavelength_A - wavelength
+    )
+
+    # Applica la tolleranza
+    candidates = candidates[
+        candidates.delta_A <= TOLERANCE_A[name]
+    ]
+
+    # Deve esistere una sola corrispondenza
     if len(candidates) != 1:
-        details = candidates[['wavelength_A', 'I_area']].to_dict('records')
-        raise ValueError(f'{name} {wavelength} A: {len(candidates)} corrispondenze: {details}. '
-                         'Verificare transizioni/blend nel .int e correggere LINES.')
+        details = candidates[
+            ['element', 'wavelength_A', 'I_area']
+        ].to_dict('records')
+
+        raise ValueError(
+            f'{name} {wavelength} A: '
+            f'{len(candidates)} corrispondenze: {details}'
+        )
+
     return float(candidates.iloc[0].I_area)
+
+
 
 
 def run_one(mass, mdot):

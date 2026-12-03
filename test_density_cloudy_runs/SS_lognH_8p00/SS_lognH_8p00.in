@@ -1,0 +1,12 @@
+title SS M=5.000000e+08 mdot=5.000000e-02 lognH=8.0000
+table SED "SS_lognH_8p00.sed"
+luminosity total 45.512879784
+radius 18.0000
+hden 8.0000
+stop column density 23.0000
+covering factor 0.100000
+iterate
+save last lines intensity "SS_lognH_8p00.int" emergent column all
+save last lines labels "SS_lognH_8p00.labels"
+database print
+print citation

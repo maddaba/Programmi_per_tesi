@@ -1,0 +1,12 @@
+title MORTE_CIVILE
+table SED "model.sed"
+luminosity total 41.669119335
+radius 17.000000000000
+hden 10.0000
+stop column density 23.0000
+covering factor 0.100000
+iterate to convergence
+save last lines intensity "model.int" emergent column all
+save last lines labels "model.labels"
+database print
+print citation

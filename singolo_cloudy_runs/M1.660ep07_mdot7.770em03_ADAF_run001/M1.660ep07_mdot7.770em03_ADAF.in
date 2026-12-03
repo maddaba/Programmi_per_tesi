@@ -1,0 +1,12 @@
+title M=1.660000e+07 mdot=7.770000e-03 ADAF
+table SED "M1.660ep07_mdot7.770em03_ADAF.sed"
+luminosity total 41.176621184
+radius 15.5000
+hden 10.0000
+stop column density 23.0000
+covering factor 0.100000
+iterate
+save last lines intensity "M1.660ep07_mdot7.770em03_ADAF.int" emergent column all
+save last lines labels "M1.660ep07_mdot7.770em03_ADAF.labels"
+database print
+print citation

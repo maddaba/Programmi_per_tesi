@@ -16,18 +16,18 @@ ROOT = Path.cwd()
 OUTPUT_DIR = ROOT / 'griglia_analitica_runs'
 RESULT_FILE = ROOT / 'luminosita_teoriche_BLR_analitiche.txt'
 MASSES = [1e8, 5e8, 1e9]
-MDOTS = [1e-3, 5e-2, 5e-1, 1e-1]
+MDOTS = [5e-3, 1e-3, 5e-2, 5e-1]
 COVERING_FACTOR = 0.1
 # Soglie indicative in eV: controllare le transizioni/ioni desiderati.
 # Non sono le energie dei fotoni delle righe emesse.
 LINES = {
-    'Halpha': (6563.0, None),
-    'Hbeta': (4861.0, None),
-    'Hdelta': (4102.0, None),
-    'CIII': (1909.0, 24.38),
+    'Halpha': (6562.83, None),
+    'Hbeta': (4861.32, None),
+    'Hdelta': (4101.73, None),
+    'CIII': (1908.73, 24.38),
     'CIV': (1549.0, 47.89),
-    'HeII': (228.855, 54.42),
-    'MgII': (2798.0, 15.04),
+    'HeII': (1640.41, 54.42),
+    'MgII': (2798.0, 7.6),  #15.04   come era prima
 }
 ALPHA_B_H = 2.59e-13
 ALPHA_EFF_BALMER = {'Halpha': 1.16e-13,
@@ -1103,26 +1103,64 @@ def integrate_above_threshold(nu, integrand, threshold, nu_max):
 
 def predict_lines(nu, lnu, cf, nu_max):
     """Osterbrock/Case B per Balmer; Cf*Lion per le altre righe."""
+
     if not 0 < cf <= 1:
         raise ValueError('Covering factor deve essere in (0, 1]')
-    q_h = integrate_above_threshold(nu, lnu / (h * nu), NU_H, nu_max)
+
+    # Numero di fotoni ionizzanti dell'idrogeno [s^-1]
+    q_h = integrate_above_threshold(
+        nu, lnu / (h * nu), NU_H, nu_max
+    )
+
+    # NUOVO: luminosità ionizzante dell'idrogeno [erg/s]
+    lion_h = integrate_above_threshold(
+        nu, lnu, NU_H, nu_max
+    )
+
     predictions = []
+
     for name, (wavelength_a, threshold_ev) in LINES.items():
+
         if name in ALPHA_EFF_BALMER:
+
+            # Luminosità di riga secondo Osterbrock
             nu_line = c / (wavelength_a * 1e-8)
-            intrinsic = (h * nu_line *
-                         ALPHA_EFF_BALMER[name] / ALPHA_B_H * q_h)
-            lion = np.nan
+
+            intrinsic = (
+                h * nu_line *
+                ALPHA_EFF_BALMER[name] / ALPHA_B_H * q_h
+            )
+
+            # MODIFICA: salva anche L_ion per Balmer
+            lion = lion_h
+
             method = 'Balmer_CaseB'
+
         else:
+
+            # Frequenza di ionizzazione dello ione
             nu_ion = threshold_ev * EV_TO_ERG / h
-            lion = integrate_above_threshold(nu, lnu, nu_ion, nu_max)
+
+            # Luminosità ionizzante
+            lion = integrate_above_threshold(
+                nu, lnu, nu_ion, nu_max
+            )
+
             intrinsic = lion
+
             method = 'Cf_times_Lion'
-        predictions.append((name, wavelength_a, cf * intrinsic,
-                            q_h if name in ALPHA_EFF_BALMER else np.nan,
-                            lion, method))
+
+        predictions.append((
+            name,
+            wavelength_a,
+            cf * intrinsic,
+            q_h if name in ALPHA_EFF_BALMER else np.nan,
+            lion,
+            method
+        ))
+
     return predictions
+
 
 
 def run_one(mass, mdot):

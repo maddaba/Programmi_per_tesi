@@ -1,0 +1,209 @@
+=================================================================
+MAIN A - THEORETICAL CLOUDY GRID
+=================================================================
+Mass grid: [8.   8.24 8.48 8.72 8.96 9.2 ]
+Accretion rate grid: [-3.  -2.6 -2.2 -1.8 -1.4 -1. ]
+Total models: 36
+BLR radius mode: bentz
+Iteration command: iterate to convergence
+Require convergence: False
+CLOUDY timeout: 1800 s
+=================================================================
+Creating a new theoretical grid
+
+-----------------------------------------------------------------
+MODEL 1/36
+M_BH = 1.000000e+08 Msun
+mdot = 1.000000e-03
+logM = 8.0000
+logmdot = -3.0000
+Regime = ADAF
+L5100 = 1.427517e+39 erg/s
+R_BLR = 3.129014e+14 cm
+R_BLR = 0.120802 light-days
+logR_BLR = 14.495408
+Starting CLOUDY...
+WARNING: CLOUDY did not converge in /home/maddaba/TESI/MORTE_CIVILE/Grid/Cloudy_runs/ADAF_logM_8.000000_logmdot_-3.000000_attempt_6
+WARNING: CLOUDY did not converge. The line luminosities will be saved anyway.
+
+L_SED = 3.370014e+40 erg/s
+CLOUDY converged: False
+
+Line              Intensity       Luminosity
+Halpha         4.623000e+06     5.687859e+36
+Hbeta          1.584000e+06     1.948858e+36
+Hdelta         1.841000e+05     2.265055e+35
+CIII           4.255000e+07     5.235094e+37
+CIV            1.655000e+08     2.036212e+38
+HeII           1.647000e+06     2.026369e+36
+MgII           8.436000e+06     1.037914e+37
+
+Model execution time: 757.60 s
+Model execution time: 12.63 min
+
+Partial grid saved: 1/36 models
+
+-----------------------------------------------------------------
+MODEL 2/36
+M_BH = 1.000000e+08 Msun
+mdot = 2.511886e-03
+logM = 8.0000
+logmdot = -2.6000
+Regime = ADAF
+L5100 = 1.645692e+40 erg/s
+R_BLR = 1.110205e+15 cm
+R_BLR = 0.428616 light-days
+logR_BLR = 15.045403
+Starting CLOUDY...
+
+L_SED = 1.906612e+41 erg/s
+CLOUDY converged: True
+
+Line              Intensity       Luminosity
+Halpha         5.322000e+06     8.243105e+37
+Hbeta          1.541000e+06     2.386814e+37
+Hdelta         2.349000e+05     3.638304e+36
+CIII           9.157000e+06     1.418304e+38
+CIV            6.673000e+07     1.033563e+39
+HeII           4.401000e+06     6.816593e+37
+MgII           4.800000e+06     7.434593e+37
+
+Model execution time: 331.57 s
+Model execution time: 5.53 min
+
+Partial grid saved: 2/36 models
+
+-----------------------------------------------------------------
+MODEL 3/36
+M_BH = 1.000000e+08 Msun
+mdot = 6.309573e-03
+logM = 8.0000
+logmdot = -2.2000
+Regime = ADAF
+L5100 = 5.654886e+40 erg/s
+R_BLR = 2.104214e+15 cm
+R_BLR = 0.812373 light-days
+logR_BLR = 15.323090
+Starting CLOUDY...
+
+L_SED = 6.443215e+41 erg/s
+CLOUDY converged: True
+
+Line              Intensity       Luminosity
+Halpha         5.448000e+06     3.031286e+38
+Hbeta          1.997000e+06     1.111138e+38
+Hdelta         3.745000e+05     2.083731e+37
+CIII           6.525000e+06     3.630533e+38
+CIV            6.155000e+07     3.424664e+39
+HeII           1.025000e+07     5.703136e+38
+MgII           1.662000e+06     9.247426e+37
+
+Model execution time: 346.61 s
+Model execution time: 5.78 min
+
+Partial grid saved: 3/36 models
+
+-----------------------------------------------------------------
+MODEL 4/36
+M_BH = 1.000000e+08 Msun
+mdot = 1.584893e-02
+logM = 8.0000
+logmdot = -1.8000
+Regime = SS
+L5100 = 3.418395e+43 erg/s
+R_BLR = 5.805697e+16 cm
+R_BLR = 22.414027 light-days
+logR_BLR = 16.763854
+Starting CLOUDY...
+WARNING: CLOUDY did not converge in /home/maddaba/TESI/MORTE_CIVILE/Grid/Cloudy_runs/SS_logM_8.000000_logmdot_-1.800000
+WARNING: CLOUDY did not converge. The line luminosities will be saved anyway.
+
+L_SED = 2.065138e+44 erg/s
+CLOUDY converged: False
+
+Line              Intensity       Luminosity
+Halpha         6.947000e+06     2.942496e+41
+Hbeta          1.961000e+06     8.306081e+40
+Hdelta         4.277000e+05     1.811581e+40
+CIII           2.163000e+06     9.161679e+40
+CIV            6.265000e+05     2.653625e+40
+HeII           1.919000e+04     8.128184e+38
+MgII           6.982000e+05     2.957321e+40
+
+Model execution time: 164.35 s
+Model execution time: 2.74 min
+
+Partial grid saved: 4/36 models
+
+-----------------------------------------------------------------
+MODEL 5/36
+M_BH = 1.000000e+08 Msun
+mdot = 3.981072e-02
+logM = 8.0000
+logmdot = -1.4000
+Regime = SS
+L5100 = 6.618108e+43 erg/s
+R_BLR = 8.174752e+16 cm
+R_BLR = 31.560229 light-days
+logR_BLR = 16.912475
+Starting CLOUDY...
+
+L_SED = 5.187535e+44 erg/s
+CLOUDY converged: True
+
+Line              Intensity       Luminosity
+Halpha         6.815000e+06     5.723015e+41
+Hbeta          2.374000e+06     1.993608e+41
+Hdelta         5.601000e+05     4.703538e+40
+CIII           4.715000e+06     3.959504e+41
+CIV            3.919000e+06     3.291049e+41
+HeII           1.306000e+05     1.096736e+40
+MgII           7.640000e+05     6.415824e+40
+
+Model execution time: 162.72 s
+Model execution time: 2.71 min
+
+Partial grid saved: 5/36 models
+
+-----------------------------------------------------------------
+MODEL 6/36
+M_BH = 1.000000e+08 Msun
+mdot = 1.000000e-01
+logM = 8.0000
+logmdot = -1.0000
+Regime = SS
+L5100 = 1.268902e+44 erg/s
+R_BLR = 1.145276e+17 cm
+R_BLR = 44.215624 light-days
+logR_BLR = 17.058910
+Starting CLOUDY...
+
+L_SED = 1.303069e+45 erg/s
+CLOUDY converged: True
+
+Line              Intensity       Luminosity
+Halpha         6.287000e+06     1.036272e+42
+Hbeta          3.146000e+06     5.185480e+41
+Hdelta         8.044000e+05     1.325874e+41
+CIII           1.021000e+07     1.682891e+42
+CIV            1.269000e+07     2.091664e+42
+HeII           6.813000e+05     1.122971e+41
+MgII           5.876000e+05     9.685277e+40
+
+Model execution time: 112.55 s
+Model execution time: 1.88 min
+
+Partial grid saved: 6/36 models
+
+-----------------------------------------------------------------
+MODEL 7/36
+M_BH = 1.737801e+08 Msun
+mdot = 1.000000e-03
+logM = 8.2400
+logmdot = -3.0000
+Regime = ADAF
+L5100 = 2.354220e+39 erg/s
+R_BLR = 4.054629e+14 cm
+R_BLR = 0.156537 light-days
+logR_BLR = 14.607951
+Starting CLOUDY...

@@ -1,0 +1,31 @@
+                                                          Cloudy 25.00
+                                                         www.nublado.org
+
+                                                  PRNG seed: 0x9f8d8b88d5b42408
+
+                       **************************************25Aug25**************************************
+                       *                                                                                 *
+                       * title M=1.660000e+07 mdot=1.297498e-02 SS                                       *
+                       * table SED "M1.660ep07_mdot1.297em02_SS.sed"                                     *
+                       * luminosity total 43.448180708                                                   *
+                       * hden 10.0000                                                                    *
+                       * stop column density 23.0000                                                     *
+                       * covering factor 0.100000                                                        *
+                       * iterate                                                                         *
+                       * save last lines intensity "M1.660ep07_mdot1.297em02_SS.int" emergent column all *
+                       * save last lines labels "M1.660ep07_mdot1.297em02_SS.labels"                     *
+                       * database print                                                                  *
+                       * print citation                                                                  *
+                       *                                                                                 *
+                       ***********************************************************************************
+
+
+
+ PROBLEM DISASTER A continuum source was specified as a luminosity, but the inner radius of the cloud was not set.
+ PROBLEM DISASTER I do not have enough information to do the simulation, I cannot go on.
+
+
+ Sorry.
+
+
+ [Stop in ParseCommands at parse_commands.cpp:824, something went wrong]

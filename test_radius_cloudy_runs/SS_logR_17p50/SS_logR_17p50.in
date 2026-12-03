@@ -1,0 +1,12 @@
+title SS M=5.000000e+08 mdot=5.000000e-02 logR=17.5000
+table SED "SS_logR_17p50.sed"
+luminosity total 45.512879784
+radius 17.5000
+hden 10.0000
+stop column density 23.0000
+covering factor 0.100000
+iterate
+save last lines intensity "SS_logR_17p50.int" emergent column all
+save last lines labels "SS_logR_17p50.labels"
+database print
+print citation

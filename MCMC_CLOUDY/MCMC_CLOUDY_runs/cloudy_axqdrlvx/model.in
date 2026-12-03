@@ -1,0 +1,12 @@
+title MCMC CLOUDY
+table SED "model.sed"
+luminosity total 41.069209563
+radius 14.852466981207
+hden 10.0000
+stop column density 23.0000
+covering factor 0.100000
+
+save last lines intensity "model.int" emergent column all
+save last lines labels "model.labels"
+database print
+print citation

@@ -1,0 +1,12 @@
+title ADAF M=5.000000e+08 mdot=5.000000e-03 logR=17.5000
+table SED "ADAF_logR_17p50.sed"
+luminosity total 42.343403085
+radius 17.5000
+hden 10.0000
+stop column density 23.0000
+covering factor 0.100000
+iterate
+save last lines intensity "ADAF_logR_17p50.int" emergent column all
+save last lines labels "ADAF_logR_17p50.labels"
+database print
+print citation

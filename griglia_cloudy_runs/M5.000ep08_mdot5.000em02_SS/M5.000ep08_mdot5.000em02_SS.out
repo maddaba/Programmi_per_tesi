@@ -1,7 +1,7 @@
                                                           Cloudy 25.00
                                                          www.nublado.org
 
-                                                  PRNG seed: 0xaa6a008e3951a1a7
+                                                  PRNG seed: 0xad580a164c19863d
 
                        **************************************25Aug25**************************************
                        *                                                                                 *
@@ -1631,7 +1631,7 @@ Fe 2                2383.06A    40.072    0.0061      Si 2                1526.7
    <a>:1.79E-02  erdeFe0.0E+00  Tcompt2.77E-06  Tthr4.28E+04  <Tden>: 6.07E+03  <dens>:2.37E-14  <MolWgt>1.15E+00
      Mean Jeans  l(cm)2.88E+16  M(sun)1.48E+02  smallest:     len(cm):2.75E+16  M(sun):1.30E+02  a_ox tran:  0.00
  Rion:1.000E+18  Dist:0.00E+00  Diam:0.000E+00
- Hatom level 70  HatomType: add  HInducImp  T  He tot level: 63  He2 level:   70  ExecTime    66.1
+ Hatom level 70  HatomType: add  HInducImp  T  He tot level: 63  He2 level:   70  ExecTime    87.4
  ConvrgError(%)  <eden>  0.103  MaxEden  0.729  <H-C>   0.13  Max(H-C)    0.49  <Press>   0.000  MaxPrs er  0.000
   Continuity(%)  chng Te   1.2  elec den   3.8  n(H2)    0.0  n(CO)        0.0
 
@@ -2708,7 +2708,7 @@ Fe 2                2607.09A    40.734    0.0257      Si 2                1193.2
    <a>:1.77E-02  erdeFe0.0E+00  Tcompt2.77E-06  Tthr9.91E+04  <Tden>: 6.16E+03  <dens>:2.37E-14  <MolWgt>1.15E+00
      Mean Jeans  l(cm)2.84E+16  M(sun)1.43E+02  smallest:     len(cm):2.53E+16  M(sun):1.01E+02  a_ox tran:  0.00
  Rion:1.000E+18  Dist:0.00E+00  Diam:0.000E+00
- Hatom level 70  HatomType: add  HInducImp  T  He tot level: 63  He2 level:   70  ExecTime   133.3
+ Hatom level 70  HatomType: add  HInducImp  T  He tot level: 63  He2 level:   70  ExecTime   154.0
  ConvrgError(%)  <eden>  0.095  MaxEden  0.753  <H-C>   0.13  Max(H-C)    0.50  <Press>   0.000  MaxPrs er  0.000
   Continuity(%)  chng Te   4.6  elec den  21.9  n(H2)    0.0  n(CO)        0.0
 
@@ -3011,5 +3011,5 @@ M=5.000000e+08 mdot=5.000000e-02 SS
          1 mean step length searches/chemistry step
 ----------------------------------------------------
 
- Cloudy ends: 337 zones, 2 iterations. (single thread) ExecTime(s) 133.27
+ Cloudy ends: 337 zones, 2 iterations. (single thread) ExecTime(s) 154.03
  [Stop in cdMain at maincl.cpp:590, Cloudy exited OK]

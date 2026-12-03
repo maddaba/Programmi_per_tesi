@@ -1,0 +1,13 @@
+{
+  "log_black_hole_mass_median": 8.95432745232046,
+  "log_black_hole_mass_p16": 8.795170741045327,
+  "log_black_hole_mass_p84": 8.982971694155255,
+  "log_accretion_rate_median": -2.1495463707191256,
+  "log_accretion_rate_p16": -2.1836415103429063,
+  "log_accretion_rate_p84": -2.125808427948749,
+  "fraction_adaf": 1.0,
+  "fraction_ss": 0.0,
+  "black_hole_mass_median": 900176046.60643,
+  "accretion_rate_median": 0.00708685634255657,
+  "median_regime": "ADAF"
+}
