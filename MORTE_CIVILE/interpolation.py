@@ -8,7 +8,6 @@ The independent coordinates are log10(M_BH / M_sun) and log10(mdot).
 The dependent quantities are linear luminosities in erg/s, not their
 logarithms, so that zero theoretical luminosities are preserved.
 
-No CLOUDY runs, spectrum calculations or modifications to Main A occur.
 """
 
 import warnings

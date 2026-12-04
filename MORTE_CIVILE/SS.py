@@ -1,3 +1,13 @@
+"""
+MAIN A - Shakura-Sunyaev accretion disc model
+
+Compute the spectral energy distribution of a geometrically thin and optically thick accretion disc as a function of black-hole
+mass and dimensionless accretion rate.
+"""
+
+
+
+
 import numpy as np
 from config import c, G, h, kB, sigma_sb, Msun
 

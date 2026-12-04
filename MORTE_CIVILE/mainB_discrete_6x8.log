@@ -1,0 +1,40 @@
+MAIN B - DISCRETE BAYESIAN GRID
+Source: J0021.6-6835 
+Grid: /home/maddaba/TESI/MORTE_CIVILE/Grid/grid_cloudy.fits
+Allow non-converged: False
+Halpha: missing or non-positive detection
+CIII: missing or non-positive detection
+CIV: missing or non-positive detection
+HeII: not available in the observational catalogue
+MgII: missing or non-positive detection
+  line        L_obs    sigma_obs error_source luminosity_column error_column  flag
+ Hbeta 6.569277e+42 2.015364e+41     measured           Hb_norm  Hb_norm_unc   0.0
+Hdelta 1.343418e+42 9.248666e+40     measured           Hd_norm  Hd_norm_unc   0.0
+
+Grid signature: c264afe43fce9239792d95e96b34b264f4982fba3c10e4f4411ef1e12f5d508f
+Usable nodes: 35/48
+MAP model:
+logM                     8.96
+logmdot                  -1.0
+M_BH         912010839.355908
+mdot                      0.1
+regime                     SS
+converged                True
+chi2                58.712119
+posterior                 1.0
+
+Marginal quantiles (16,50,84):
+logM = 8.96 -0 +0
+WARNING: interval collapsed to one node; not zero physical uncertainty.
+logmdot = -1 -0 +0
+WARNING: interval collapsed to one node; not zero physical uncertainty.
+regime     posterior
+  ADAF 1.271296e-262
+    SS  1.000000e+00
+  line        L_obs    sigma_obs error_source luminosity_column error_column  flag     L_theory  residual_sigma
+ Hbeta 6.569277e+42 2.015364e+41     measured           Hb_norm  Hb_norm_unc   0.0 5.155995e+42        7.012537
+Hdelta 1.343418e+42 9.248666e+40     measured           Hd_norm  Hd_norm_unc   0.0 1.057809e+42        3.088114
+WARNING: MAP on outer grid boundary; consider extending grid.
+
+Output directory: /home/maddaba/TESI/MORTE_CIVILE/Discrete_results/J0021.6-6835/20261204_142228_348575
+MAIN B DISCRETE COMPLETED

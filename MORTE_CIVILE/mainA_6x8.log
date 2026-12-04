@@ -1,0 +1,484 @@
+=================================================================
+MAIN A - THEORETICAL CLOUDY GRID
+=================================================================
+Mass grid: [8.   8.24 8.48 8.72 8.96 9.2 ]
+Accretion rate grid: [-3.   -2.6  -2.2  -2.01 -2.   -1.8  -1.4  -1.  ]
+Total models: 48
+BLR radius mode: bentz
+Iteration command: iterate to convergence
+Require convergence: False
+CLOUDY timeout: 1800 s
+=================================================================
+Original grid verified against Git commit: daa489d7f4ba306f3ef51f477be806111eed7a19
+Reusing 36 models from the original grid
+Models already available: 36
+New CLOUDY simulations required: 12
+[1/48] logM=8.0000, logmdot=-3.0000 -> already completed
+[2/48] logM=8.0000, logmdot=-2.6000 -> already completed
+[3/48] logM=8.0000, logmdot=-2.2000 -> already completed
+
+-----------------------------------------------------------------
+MODEL 4/48
+M_BH = 1.000000e+08 Msun
+mdot = 9.772372e-03
+logM = 8.0000
+logmdot = -2.0100
+Regime = ADAF
+L5100 = 7.321771e+40 erg/s
+R_BLR = 2.405501e+15 cm
+R_BLR = 0.928691 light-days
+logR_BLR = 15.381206
+Starting CLOUDY...
+WARNING: CLOUDY did not converge in /home/maddaba/TESI/MORTE_CIVILE/Grid/Cloudy_runs/ADAF_logM_8.000000_logmdot_-2.010000
+WARNING: CLOUDY did not converge. The line luminosities will be saved anyway.
+
+L_SED = 9.834278e+41 erg/s
+CLOUDY converged: False
+
+Line              Intensity       Luminosity
+Halpha         5.943000e+06     4.321423e+38
+Hbeta          3.010000e+06     2.188707e+38
+Hdelta         6.971000e+05     5.068928e+37
+CIII           8.061000e+06     5.861516e+38
+CIV            7.076000e+07     5.145279e+39
+HeII           1.563000e+07     1.136528e+39
+MgII           1.146000e+06     8.333082e+37
+
+Model execution time: 415.41 s
+Model execution time: 6.92 min
+
+Partial grid saved: 37/48 models
+
+-----------------------------------------------------------------
+MODEL 5/48
+M_BH = 1.000000e+08 Msun
+mdot = 1.000000e-02
+logM = 8.0000
+logmdot = -2.0000
+Regime = SS
+L5100 = 2.445554e+43 erg/s
+R_BLR = 4.881057e+16 cm
+R_BLR = 18.844276 light-days
+logR_BLR = 16.688514
+Starting CLOUDY...
+
+L_SED = 1.302986e+44 erg/s
+CLOUDY converged: True
+
+Line              Intensity       Luminosity
+Halpha         6.734000e+06     2.016094e+41
+Hbeta          1.752000e+06     5.245317e+40
+Hdelta         3.662000e+05     1.096367e+40
+CIII           1.320000e+06     3.951951e+40
+CIV            1.792000e+05     5.365073e+39
+HeII           4.323000e+03     1.294264e+38
+MgII           6.777000e+05     2.028968e+40
+
+Model execution time: 160.32 s
+Model execution time: 2.67 min
+
+Partial grid saved: 38/48 models
+[6/48] logM=8.0000, logmdot=-1.8000 -> already completed
+[7/48] logM=8.0000, logmdot=-1.4000 -> already completed
+[8/48] logM=8.0000, logmdot=-1.0000 -> already completed
+[9/48] logM=8.2400, logmdot=-3.0000 -> already completed
+[10/48] logM=8.2400, logmdot=-2.6000 -> already completed
+[11/48] logM=8.2400, logmdot=-2.2000 -> already completed
+
+-----------------------------------------------------------------
+MODEL 12/48
+M_BH = 1.737801e+08 Msun
+mdot = 9.772372e-03
+logM = 8.2400
+logmdot = -2.0100
+Regime = ADAF
+L5100 = 1.210782e+41 erg/s
+R_BLR = 3.121495e+15 cm
+R_BLR = 1.205114 light-days
+logR_BLR = 15.494363
+Starting CLOUDY...
+WARNING: CLOUDY did not converge in /home/maddaba/TESI/MORTE_CIVILE/Grid/Cloudy_runs/ADAF_logM_8.240000_logmdot_-2.010000
+WARNING: CLOUDY did not converge. The line luminosities will be saved anyway.
+
+L_SED = 1.645791e+42 erg/s
+CLOUDY converged: False
+
+Line              Intensity       Luminosity
+Halpha         5.475000e+06     6.703771e+38
+Hbeta          2.610000e+06     3.195770e+38
+Hdelta         5.547000e+05     6.791930e+37
+CIII           7.313000e+06     8.954279e+38
+CIV            7.097000e+07     8.689801e+39
+HeII           1.560000e+07     1.910116e+39
+MgII           8.917000e+05     1.091827e+38
+
+Model execution time: 400.71 s
+Model execution time: 6.68 min
+
+Partial grid saved: 39/48 models
+
+-----------------------------------------------------------------
+MODEL 13/48
+M_BH = 1.737801e+08 Msun
+mdot = 1.000000e-02
+logM = 8.2400
+logmdot = -2.0000
+Regime = SS
+L5100 = 4.917099e+43 erg/s
+R_BLR = 7.008736e+16 cm
+R_BLR = 27.058595 light-days
+logR_BLR = 16.845640
+Starting CLOUDY...
+
+L_SED = 2.264247e+44 erg/s
+CLOUDY converged: True
+
+Line              Intensity       Luminosity
+Halpha         6.201000e+06     3.827815e+41
+Hbeta          1.473000e+06     9.092682e+40
+Hdelta         2.914000e+05     1.798783e+40
+CIII           6.203000e+05     3.829050e+40
+CIV            3.928000e+04     2.424715e+39
+HeII           3.852000e+02     2.377801e+37
+MgII           6.397000e+05     3.948804e+40
+
+Model execution time: 145.14 s
+Model execution time: 2.42 min
+
+Partial grid saved: 40/48 models
+[14/48] logM=8.2400, logmdot=-1.8000 -> already completed
+[15/48] logM=8.2400, logmdot=-1.4000 -> already completed
+[16/48] logM=8.2400, logmdot=-1.0000 -> already completed
+[17/48] logM=8.4800, logmdot=-3.0000 -> already completed
+[18/48] logM=8.4800, logmdot=-2.6000 -> already completed
+[19/48] logM=8.4800, logmdot=-2.2000 -> already completed
+
+-----------------------------------------------------------------
+MODEL 20/48
+M_BH = 3.019952e+08 Msun
+mdot = 9.772372e-03
+logM = 8.4800
+logmdot = -2.0100
+Regime = ADAF
+L5100 = 2.003228e+41 erg/s
+R_BLR = 4.051640e+15 cm
+R_BLR = 1.564215 light-days
+logR_BLR = 15.607631
+Starting CLOUDY...
+WARNING: CLOUDY did not converge in /home/maddaba/TESI/MORTE_CIVILE/Grid/Cloudy_runs/ADAF_logM_8.480000_logmdot_-2.010000
+WARNING: CLOUDY did not converge. The line luminosities will be saved anyway.
+
+L_SED = 2.754093e+42 erg/s
+CLOUDY converged: False
+
+Line              Intensity       Luminosity
+Halpha         5.520000e+06     1.138703e+39
+Hbeta          2.790000e+06     5.755403e+38
+Hdelta         6.079000e+05     1.254018e+38
+CIII           7.574000e+06     1.562416e+39
+CIV            7.107000e+07     1.466081e+40
+HeII           1.555000e+07     3.207760e+39
+MgII           1.038000e+06     2.141257e+38
+
+Model execution time: 455.58 s
+Model execution time: 7.59 min
+
+Partial grid saved: 41/48 models
+
+-----------------------------------------------------------------
+MODEL 21/48
+M_BH = 3.019952e+08 Msun
+mdot = 1.000000e-02
+logM = 8.4800
+logmdot = -2.0000
+Regime = SS
+L5100 = 9.824055e+43 erg/s
+R_BLR = 1.003093e+17 cm
+R_BLR = 38.726356 light-days
+logR_BLR = 17.001341
+Starting CLOUDY...
+
+L_SED = 3.934604e+44 erg/s
+CLOUDY converged: True
+
+Line              Intensity       Luminosity
+Halpha         5.526000e+06     6.987196e+41
+Hbeta          1.176000e+06     1.486960e+41
+Hdelta         2.187000e+05     2.765291e+40
+CIII           2.448000e+05     3.095305e+40
+CIV            1.538000e+04     1.944681e+39
+HeII           2.824000e+01     3.570728e+36
+MgII           5.917000e+05     7.481585e+40
+
+Model execution time: 152.52 s
+Model execution time: 2.54 min
+
+Partial grid saved: 42/48 models
+[22/48] logM=8.4800, logmdot=-1.8000 -> already completed
+[23/48] logM=8.4800, logmdot=-1.4000 -> already completed
+[24/48] logM=8.4800, logmdot=-1.0000 -> already completed
+[25/48] logM=8.7200, logmdot=-3.0000 -> already completed
+[26/48] logM=8.7200, logmdot=-2.6000 -> already completed
+[27/48] logM=8.7200, logmdot=-2.2000 -> already completed
+
+-----------------------------------------------------------------
+MODEL 28/48
+M_BH = 5.248075e+08 Msun
+mdot = 9.772372e-03
+logM = 8.7200
+logmdot = -2.0100
+Regime = ADAF
+L5100 = 3.315917e+41 erg/s
+R_BLR = 5.260259e+15 cm
+R_BLR = 2.030826 light-days
+logR_BLR = 15.721007
+Starting CLOUDY...
+WARNING: CLOUDY did not converge in /home/maddaba/TESI/MORTE_CIVILE/Grid/Cloudy_runs/ADAF_logM_8.720000_logmdot_-2.010000
+WARNING: CLOUDY did not converge. The line luminosities will be saved anyway.
+
+L_SED = 4.609122e+42 erg/s
+CLOUDY converged: False
+
+Line              Intensity       Luminosity
+Halpha         5.984000e+06     2.080730e+39
+Hbeta          2.977000e+06     1.035149e+39
+Hdelta         6.837000e+05     2.377331e+38
+CIII           7.800000e+06     2.712181e+39
+CIV            7.089000e+07     2.464955e+40
+HeII           1.551000e+07     5.393068e+39
+MgII           1.222000e+06     4.249084e+38
+
+Model execution time: 483.54 s
+Model execution time: 8.06 min
+
+Partial grid saved: 43/48 models
+
+-----------------------------------------------------------------
+MODEL 29/48
+M_BH = 5.248075e+08 Msun
+mdot = 1.000000e-02
+logM = 8.7200
+logmdot = -2.0000
+Regime = SS
+L5100 = 1.947977e+44 erg/s
+R_BLR = 1.430009e+17 cm
+R_BLR = 55.208312 light-days
+logR_BLR = 17.155339
+Starting CLOUDY...
+
+L_SED = 6.837043e+44 erg/s
+CLOUDY converged: True
+
+Line              Intensity       Luminosity
+Halpha         4.741000e+06     1.218310e+42
+Hbeta          9.223000e+05     2.370063e+41
+Hdelta         1.607000e+05     4.129558e+40
+CIII           7.123000e+04     1.830420e+40
+CIV            3.676000e+03     9.446332e+38
+HeII           1.838000e+00     4.723166e+35
+MgII           5.302000e+05     1.362471e+41
+
+Model execution time: 179.01 s
+Model execution time: 2.98 min
+
+Partial grid saved: 44/48 models
+[30/48] logM=8.7200, logmdot=-1.8000 -> already completed
+[31/48] logM=8.7200, logmdot=-1.4000 -> already completed
+[32/48] logM=8.7200, logmdot=-1.0000 -> already completed
+[33/48] logM=8.9600, logmdot=-3.0000 -> already completed
+[34/48] logM=8.9600, logmdot=-2.6000 -> already completed
+[35/48] logM=8.9600, logmdot=-2.2000 -> already completed
+
+-----------------------------------------------------------------
+MODEL 36/48
+M_BH = 9.120108e+08 Msun
+mdot = 9.772372e-03
+logM = 8.9600
+logmdot = -2.0100
+Regime = ADAF
+L5100 = 5.491356e+41 erg/s
+R_BLR = 6.831066e+15 cm
+R_BLR = 2.637267 light-days
+logR_BLR = 15.834488
+Starting CLOUDY...
+WARNING: CLOUDY did not converge in /home/maddaba/TESI/MORTE_CIVILE/Grid/Cloudy_runs/ADAF_logM_8.960000_logmdot_-2.010000
+WARNING: CLOUDY did not converge. The line luminosities will be saved anyway.
+
+L_SED = 7.714319e+42 erg/s
+CLOUDY converged: False
+
+Line              Intensity       Luminosity
+Halpha         6.003000e+06     3.520101e+39
+Hbeta          3.003000e+06     1.760930e+39
+Hdelta         6.902000e+05     4.047266e+38
+CIII           7.789000e+06     4.567395e+39
+CIV            7.075000e+07     4.148712e+40
+HeII           1.546000e+07     9.065595e+39
+MgII           1.365000e+06     8.004229e+38
+
+Model execution time: 433.49 s
+Model execution time: 7.22 min
+
+Partial grid saved: 45/48 models
+
+-----------------------------------------------------------------
+MODEL 37/48
+M_BH = 9.120108e+08 Msun
+mdot = 1.000000e-02
+logM = 8.9600
+logmdot = -2.0000
+Regime = SS
+L5100 = 3.827639e+44 erg/s
+R_BLR = 2.029050e+17 cm
+R_BLR = 78.335427 light-days
+logR_BLR = 17.307293
+Starting CLOUDY...
+
+L_SED = 1.188015e+45 erg/s
+CLOUDY converged: True
+
+Line              Intensity       Luminosity
+Halpha         3.889000e+06     2.012024e+42
+Hbeta          7.067000e+05     3.656203e+41
+Hdelta         1.173000e+05     6.068666e+40
+CIII           1.268000e+04     6.560160e+39
+CIV            9.902000e+01     5.122926e+37
+HeII           8.939000e-02     4.624706e+34
+MgII           4.583000e+05     2.371074e+41
+
+Model execution time: 186.90 s
+Model execution time: 3.12 min
+
+Partial grid saved: 46/48 models
+[38/48] logM=8.9600, logmdot=-1.8000 -> already completed
+[39/48] logM=8.9600, logmdot=-1.4000 -> already completed
+[40/48] logM=8.9600, logmdot=-1.0000 -> already completed
+[41/48] logM=9.2000, logmdot=-3.0000 -> already completed
+[42/48] logM=9.2000, logmdot=-2.6000 -> already completed
+[43/48] logM=9.2000, logmdot=-2.2000 -> already completed
+
+-----------------------------------------------------------------
+MODEL 44/48
+M_BH = 1.584893e+09 Msun
+mdot = 9.772372e-03
+logM = 9.2000
+logmdot = -2.0100
+Regime = ADAF
+L5100 = 9.098149e+41 erg/s
+R_BLR = 8.873033e+15 cm
+R_BLR = 3.425608 light-days
+logR_BLR = 15.948072
+Starting CLOUDY...
+WARNING: CLOUDY did not converge in /home/maddaba/TESI/MORTE_CIVILE/Grid/Cloudy_runs/ADAF_logM_9.200000_logmdot_-2.010000
+WARNING: CLOUDY did not converge. The line luminosities will be saved anyway.
+
+L_SED = 1.291204e+43 erg/s
+CLOUDY converged: False
+
+Line              Intensity       Luminosity
+Halpha         5.968000e+06     5.904497e+39
+Hbeta          3.013000e+06     2.980940e+39
+Hdelta         6.973000e+05     6.898803e+38
+CIII           7.768000e+06     7.685344e+39
+CIV            7.043000e+07     6.968058e+40
+HeII           1.540000e+07     1.523614e+40
+MgII           1.449000e+06     1.433582e+39
+
+Model execution time: 397.36 s
+Model execution time: 6.62 min
+
+Partial grid saved: 47/48 models
+
+-----------------------------------------------------------------
+MODEL 45/48
+M_BH = 1.584893e+09 Msun
+mdot = 1.000000e-02
+logM = 9.2000
+logmdot = -2.0000
+Regime = SS
+L5100 = 7.439240e+44 erg/s
+R_BLR = 2.862769e+17 cm
+R_BLR = 110.522781 light-days
+logR_BLR = 17.456786
+Starting CLOUDY...
+
+L_SED = 2.064225e+45 erg/s
+CLOUDY converged: True
+
+Line              Intensity       Luminosity
+Halpha         2.868000e+06     2.953667e+42
+Hbeta          5.191000e+05     5.346055e+41
+Hdelta         8.613000e+04     8.870269e+40
+CIII           1.075000e+03     1.107110e+39
+CIV            4.228000e-01     4.354290e+35
+HeII           2.648000e-03     2.727095e+33
+MgII           3.548000e+05     3.653978e+41
+
+Model execution time: 249.87 s
+Model execution time: 4.16 min
+
+Partial grid saved: 48/48 models
+[46/48] logM=9.2000, logmdot=-1.8000 -> already completed
+[47/48] logM=9.2000, logmdot=-1.4000 -> already completed
+[48/48] logM=9.2000, logmdot=-1.0000 -> already completed
+
+=================================================================
+THEORETICAL GRID COMPLETED
+=================================================================
+Number of models: 48
+Execution time of this run: 61.00 min
+Total model calculation time: 3.98 h
+Final FITS file:
+/home/maddaba/TESI/MORTE_CIVILE/Grid/grid_cloudy.fits
+
+   M_BH       mdot    regime   L5100      R_BLR     L_Halpha   L_Hbeta    L_Hdelta    L_CIII     L_CIV      L_HeII     L_MgII  
+ solMass                      erg / s       cm      erg / s    erg / s    erg / s    erg / s    erg / s    erg / s    erg / s  
+---------- ---------- ------ ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ----------
+1.0000e+08 1.0000e-03   ADAF 1.4275e+39 3.1290e+14 5.6879e+36 1.9489e+36 2.2651e+35 5.2351e+37 2.0362e+38 2.0264e+36 1.0379e+37
+1.0000e+08 2.5119e-03   ADAF 1.6457e+40 1.1102e+15 8.2431e+37 2.3868e+37 3.6383e+36 1.4183e+38 1.0336e+39 6.8166e+37 7.4346e+37
+1.0000e+08 6.3096e-03   ADAF 5.6549e+40 2.1042e+15 3.0313e+38 1.1111e+38 2.0837e+37 3.6305e+38 3.4247e+39 5.7031e+38 9.2474e+37
+1.0000e+08 9.7724e-03   ADAF 7.3218e+40 2.4055e+15 4.3214e+38 2.1887e+38 5.0689e+37 5.8615e+38 5.1453e+39 1.1365e+39 8.3331e+37
+1.0000e+08 1.0000e-02     SS 2.4456e+43 4.8811e+16 2.0161e+41 5.2453e+40 1.0964e+40 3.9520e+40 5.3651e+39 1.2943e+38 2.0290e+40
+1.0000e+08 1.5849e-02     SS 3.4184e+43 5.8057e+16 2.9425e+41 8.3061e+40 1.8116e+40 9.1617e+40 2.6536e+40 8.1282e+38 2.9573e+40
+1.0000e+08 3.9811e-02     SS 6.6181e+43 8.1748e+16 5.7230e+41 1.9936e+41 4.7035e+40 3.9595e+41 3.2910e+41 1.0967e+40 6.4158e+40
+1.0000e+08 1.0000e-01     SS 1.2689e+44 1.1453e+17 1.0363e+42 5.1855e+41 1.3259e+41 1.6829e+42 2.0917e+42 1.1230e+41 9.6853e+40
+1.7378e+08 1.0000e-03   ADAF 2.3542e+39 4.0546e+14 9.7511e+36 3.3488e+36 3.9748e+35 9.0508e+37 3.8571e+38 3.5162e+36 1.6176e+37
+1.7378e+08 2.5119e-03   ADAF 2.7098e+40 1.4375e+15 1.3933e+38 4.0506e+37 6.2292e+36 2.4403e+38 1.8620e+39 1.1612e+38 1.1897e+38
+1.7378e+08 6.3096e-03   ADAF 9.2929e+40 2.7217e+15 5.0760e+38 1.8654e+38 3.5131e+37 6.0292e+38 5.8355e+39 9.5599e+38 1.5275e+38
+1.7378e+08 9.7724e-03   ADAF 1.2108e+41 3.1215e+15 6.7038e+38 3.1958e+38 6.7919e+37 8.9543e+38 8.6898e+39 1.9101e+39 1.0918e+38
+1.7378e+08 1.0000e-02     SS 4.9171e+43 7.0087e+16 3.8278e+41 9.0927e+40 1.7988e+40 3.8290e+40 2.4247e+39 2.3778e+37 3.9488e+40
+1.7378e+08 1.5849e-02     SS 6.9040e+43 8.3558e+16 5.8206e+41 1.4731e+41 3.0200e+40 9.9846e+40 1.1397e+40 2.3996e+38 5.9776e+40
+1.7378e+08 3.9811e-02     SS 1.3464e+44 1.1810e+17 1.2293e+42 3.6841e+41 8.2147e+40 5.1248e+41 2.4327e+41 7.1596e+39 1.2756e+41
+1.7378e+08 1.0000e-01     SS 2.5957e+44 1.6593e+17 2.2329e+42 8.5595e+41 2.0807e+41 2.0541e+42 2.2181e+42 8.5145e+40 2.7083e+41
+3.0200e+08 1.0000e-03   ADAF 3.8953e+39 5.2630e+14 1.6663e+37 5.7224e+36 6.8850e+35 1.5037e+38 7.1356e+38 6.1192e+36 2.4651e+37
+3.0200e+08 2.5119e-03   ADAF 4.4670e+40 1.8623e+15 2.3429e+38 6.9032e+37 1.0629e+37 4.0552e+38 3.3069e+39 1.9764e+38 1.8918e+38
+3.0200e+08 6.3096e-03   ADAF 1.5281e+41 3.5214e+15 8.5566e+38 3.1447e+38 5.9574e+37 9.9404e+38 9.8781e+39 1.6035e+39 2.5276e+38
+3.0200e+08 9.7724e-03   ADAF 2.0032e+41 4.0516e+15 1.1387e+39 5.7554e+38 1.2540e+38 1.5624e+39 1.4661e+40 3.2078e+39 2.1413e+38
+3.0200e+08 1.0000e-02     SS 9.8241e+43 1.0031e+17 6.9872e+41 1.4870e+41 2.7653e+40 3.0953e+40 1.9447e+39 3.5707e+36 7.4816e+40
+3.0200e+08 1.5849e-02     SS 1.3868e+44 1.1992e+17 1.0865e+42 2.5825e+41 4.9444e+40 9.3973e+40 5.6023e+39 4.2396e+37 1.1385e+41
+3.0200e+08 3.9811e-02     SS 2.7279e+44 1.7025e+17 2.4783e+42 6.5636e+41 1.3856e+41 6.0610e+41 1.2730e+41 3.4894e+39 2.5624e+41
+3.0200e+08 1.0000e-01     SS 5.2933e+44 2.4001e+17 5.0331e+42 1.6063e+42 3.6628e+41 2.7543e+42 1.9349e+42 5.8329e+40 5.4811e+41
+5.2481e+08 1.0000e-03   ADAF 6.4651e+39 6.8424e+14 2.8658e+37 1.0096e+37 1.2697e+36 2.4469e+38 1.2849e+39 1.0684e+37 3.9466e+37
+5.2481e+08 2.5119e-03   ADAF 7.3711e+40 2.4139e+15 3.9716e+38 1.1620e+38 1.8049e+37 6.5966e+38 5.7326e+39 3.3660e+38 3.0072e+38
+5.2481e+08 6.3096e-03   ADAF 2.5142e+41 4.5576e+15 1.4383e+39 5.2727e+38 1.0003e+38 1.6356e+39 1.6609e+40 2.6912e+39 4.1660e+38
+5.2481e+08 9.7724e-03   ADAF 3.3159e+41 5.2603e+15 2.0807e+39 1.0351e+39 2.3773e+38 2.7122e+39 2.4650e+40 5.3931e+39 4.2491e+38
+5.2481e+08 1.0000e-02     SS 1.9480e+44 1.4300e+17 1.2183e+42 2.3701e+41 4.1296e+40 1.8304e+40 9.4463e+38 4.7232e+35 1.3625e+41
+5.2481e+08 1.5849e-02     SS 2.7675e+44 1.7153e+17 1.9621e+42 4.0744e+41 7.4721e+40 7.2651e+40 4.6807e+39 6.3703e+36 2.1355e+41
+5.2481e+08 3.9811e-02     SS 5.4999e+44 2.4482e+17 4.7148e+42 1.1456e+42 2.2881e+41 6.2731e+41 5.1923e+40 8.0212e+38 4.9016e+41
+5.2481e+08 1.0000e-01     SS 1.0755e+45 3.4650e+17 1.0355e+43 2.9149e+42 6.3171e+41 3.4777e+42 1.2717e+42 3.5969e+40 1.0721e+42
+9.1201e+08 1.0000e-03   ADAF 1.0761e+40 8.9092e+14 4.9773e+37 1.7645e+37 2.2782e+36 3.9270e+38 2.2363e+39 1.8752e+37 6.3468e+37
+9.1201e+08 2.5119e-03   ADAF 1.2174e+41 3.1304e+15 6.7308e+38 1.9825e+38 3.0846e+37 1.0657e+39 9.7317e+39 5.7309e+38 4.7864e+38
+9.1201e+08 6.3096e-03   ADAF 4.1389e+41 5.9004e+15 2.4145e+39 8.8592e+38 1.6861e+38 2.6862e+39 2.7754e+40 4.5149e+39 6.8949e+38
+9.1201e+08 9.7724e-03   ADAF 5.4914e+41 6.8311e+15 3.5201e+39 1.7609e+39 4.0473e+38 4.5674e+39 4.1487e+40 9.0656e+39 8.0042e+38
+9.1201e+08 1.0000e-02     SS 3.8276e+44 2.0290e+17 2.0120e+42 3.6562e+41 6.0687e+40 6.5602e+39 5.1229e+37 4.6247e+34 2.3711e+41
+9.1201e+08 1.5849e-02     SS 5.4799e+44 2.4435e+17 3.3974e+42 6.5015e+41 1.1120e+41 3.9782e+40 1.6004e+39 8.2084e+35 3.8859e+41
+9.1201e+08 3.9811e-02     SS 1.1025e+45 3.5098e+17 8.7572e+42 1.8855e+42 3.5698e+41 5.5605e+41 3.1843e+40 1.3661e+38 9.4662e+41
+9.1201e+08 1.0000e-01     SS 2.1756e+45 4.9912e+17 2.0311e+43 5.1560e+42 1.0578e+42 3.9382e+42 5.8541e+41 1.2935e+40 2.1169e+42
+1.5849e+09 1.0000e-03   ADAF 1.7961e+40 1.1617e+15 8.3346e+37 2.9286e+37 3.7612e+36 6.2523e+38 3.7731e+39 3.3033e+37 9.6421e+37
+1.5849e+09 2.5119e-03   ADAF 2.0123e+41 4.0612e+15 1.1463e+39 3.3617e+38 5.3223e+37 1.7177e+39 1.6232e+40 9.7659e+38 7.6540e+38
+1.5849e+09 6.3096e-03   ADAF 6.8172e+41 7.6409e+15 4.0887e+39 1.4915e+39 2.8400e+38 4.4174e+39 4.6338e+40 7.5787e+39 1.1482e+39
+1.5849e+09 9.7724e-03   ADAF 9.0981e+41 8.8730e+15 5.9045e+39 2.9809e+39 6.8988e+38 7.6853e+39 6.9681e+40 1.5236e+40 1.4336e+39
+1.5849e+09 1.0000e-02     SS 7.4392e+44 2.8628e+17 2.9537e+42 5.3461e+41 8.8703e+40 1.1071e+39 4.3543e+35 2.7271e+33 3.6540e+41
+1.5849e+09 1.5849e-02     SS 1.0749e+45 3.4641e+17 5.5418e+42 9.9194e+41 1.6452e+41 1.2628e+40 6.1736e+37 7.4826e+34 6.6562e+41
+1.5849e+09 3.9811e-02     SS 2.1948e+45 5.0139e+17 1.5470e+43 3.0810e+42 5.4462e+41 3.8572e+41 2.4969e+40 2.0338e+37 1.7482e+42
+1.5849e+09 1.0000e-01     SS 4.3786e+45 7.1704e+17 3.8262e+43 9.1164e+42 1.7225e+42 3.8630e+42 2.4939e+41 2.6626e+39 4.1311e+42

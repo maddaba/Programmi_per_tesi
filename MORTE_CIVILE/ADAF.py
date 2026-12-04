@@ -1,3 +1,13 @@
+"""
+MAIN A - Advection-dominated accretion flow model
+
+Compute the spectral energy distribution of a radiatively inefficient accretion flow, including synchrotron emission,
+Compton scattering and bremsstrahlung emission.
+"""
+
+
+
+
 import numpy as np
 from scipy.optimize import root
 from scipy.special import kv

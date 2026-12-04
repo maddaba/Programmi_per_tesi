@@ -1,3 +1,12 @@
+"""
+MAIN A - CLOUDY photoionization simulations
+
+Prepare the incident continuum and the physical parameters of the BLR, execute CLOUDY and extract the predicted emission-line
+intensities and luminosities.
+"""
+
+
+
 import numpy as np
 import pandas as pd
 import re

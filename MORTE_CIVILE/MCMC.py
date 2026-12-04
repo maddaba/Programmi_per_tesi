@@ -4,7 +4,9 @@ Compare observed BLR line luminosities with the theoretical luminosities
 interpolated from Main A's completed FITS grid. The two free parameters
 are log10(M_BH / M_sun) and log10(mdot), with dimensionless mdot.
 
-This module implements the statistical model and the emcee sampler.
+This module implements independent Gaussian priors, a Gaussian likelihood
+and posterior sampling with emcee. The theoretical predictions are
+obtained by bilinear interpolation, not by Gaussian process regression.
 It does not execute CLOUDY, modify Main A, or write output files.
 """
 
@@ -46,6 +48,23 @@ def prepare_observations(observed, model):
 # 2. PRIOR PROBABILITY
 # ============================================================
 
+def log_gaussian_prior(value, mean, standard_deviation):
+    """Compute the natural logarithm of a Gaussian probability density.
+
+    Input:
+        - value: parameter in logarithmic coordinates.
+        - mean: center of the Gaussian distribution.
+        - standard_deviation: positive Gaussian width in dex.
+    Output:
+        - log-density of the untruncated Gaussian.
+    """
+    return (
+        -0.5 * ((value - mean) / standard_deviation)**2
+        - np.log(standard_deviation)
+        - 0.5 * np.log(2 * np.pi)
+    )
+
+
 def log_prior(theta, model):
     """Evaluate independent Gaussian priors in logarithmic coordinates.
 
@@ -63,10 +82,19 @@ def log_prior(theta, model):
     if not model.contains(logM, logmdot):
         return -np.inf
 
-    # The truncation normalization is constant for this fixed grid.
-    mass_term = (logM - cfg.LOGM_PRIOR_MEAN) / cfg.LOGM_PRIOR_SIGMA
-    mdot_term = (logmdot - cfg.LOGMDOT_PRIOR_MEAN) / cfg.LOGMDOT_PRIOR_SIGMA
-    return -0.5 * (mass_term**2 + mdot_term**2)
+    # Evaluate the two Gaussian log-densities before truncation.
+    log_prior_mass = log_gaussian_prior(
+        logM, cfg.LOGM_PRIOR_MEAN, cfg.LOGM_PRIOR_SIGMA
+    )
+    log_prior_mdot = log_gaussian_prior(
+        logmdot, cfg.LOGMDOT_PRIOR_MEAN, cfg.LOGMDOT_PRIOR_SIGMA
+    )
+
+    # The original Gaussian priors are independent. The joint restriction
+    # to valid cells can introduce dependence between the parameters.
+    # The joint truncation normalization is constant for this fixed grid
+    # and is not required for posterior sampling.
+    return float(log_prior_mass + log_prior_mdot)
 
 
 # ============================================================
@@ -86,7 +114,7 @@ def log_likelihood(theta, model, line_names, L_obs, sigma_obs):
         - assume independent Gaussian observational errors;
         - compute the sum of squared standardized residuals (chi-square).
     Output:
-        - natural log-likelihood, up to a parameter-independent constant.
+        - Gaussian log-likelihood including its normalization term.
 
     No theoretical or interpolation uncertainty is included at present.
     Zero theoretical luminosities are allowed.
@@ -100,7 +128,13 @@ def log_likelihood(theta, model, line_names, L_obs, sigma_obs):
     with np.errstate(over='ignore', invalid='ignore'):
         residuals = (L_obs - L_theory) / sigma_obs
         chi_square = np.sum(residuals**2)
-    return float(-0.5 * chi_square) if np.isfinite(chi_square) else -np.inf
+    if not np.isfinite(chi_square):
+        return -np.inf
+
+    # Include the Gaussian normalization as in the original analytic MCMC.
+    # Evaluate log(2*pi*sigma**2) without squaring large CGS uncertainties.
+    log_normalization = np.sum(np.log(2 * np.pi) + 2 * np.log(sigma_obs))
+    return float(-0.5 * (chi_square + log_normalization))
 
 
 # ============================================================
@@ -112,7 +146,10 @@ def log_posterior(theta, model, line_names, L_obs, sigma_obs):
     lp = log_prior(theta, model)
     if not np.isfinite(lp):
         return -np.inf
-    return lp + log_likelihood(theta, model, line_names, L_obs, sigma_obs)
+    ll = log_likelihood(theta, model, line_names, L_obs, sigma_obs)
+    if not np.isfinite(ll):
+        return -np.inf
+    return lp + ll
 
 
 # ============================================================
@@ -187,7 +224,8 @@ def run_mcmc(model, observed, progress=True):
     Output:
         - dictionary containing sampler, initial_positions, chain,
           samples, log_prob, percentiles, median, error_minus,
-          error_plus, acceptance_fraction, autocorr_time and line_names.
+          error_plus, acceptance_fraction, autocorr_time, line_names
+          and best_sample.
         - chain shape: (N_STEPS, N_WALKERS, 2), before burn-in.
         - samples shape: (n_retained_samples, 2), after burn-in.
     """
@@ -201,6 +239,10 @@ def run_mcmc(model, observed, progress=True):
               cfg.LOGM_INITIAL_SIGMA, cfg.LOGMDOT_INITIAL_SIGMA]
     if not np.isfinite(scales).all() or min(scales) <= 0:
         raise ValueError('Prior and initialization widths must be positive')
+    centers = [cfg.LOGM_PRIOR_MEAN, cfg.LOGMDOT_PRIOR_MEAN,
+               cfg.LOGM_INITIAL, cfg.LOGMDOT_INITIAL]
+    if not np.isfinite(centers).all():
+        raise ValueError('Prior and initialization centers must be finite')
     if tuple(cfg.PERCENTILES) != (16, 50, 84):
         raise ValueError('Expected percentiles (16, 50, 84)')
     names, L_obs, sigma_obs = prepare_observations(observed, model)

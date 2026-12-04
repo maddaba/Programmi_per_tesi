@@ -1,10 +1,7 @@
 """MAIN B - Observational emission-line luminosities.
 
-Read Tab_completa_revisione.csv, select one blazar and prepare the
-observed BLR line luminosities and uncertainties for the MCMC analysis.
-All returned luminosities and uncertainties are in erg/s, assuming
-that the catalogue normalization specified in config_B.py is correct.
-This module does not read the theoretical grid or execute CLOUDY.
+Read Tab_completa_revisione.csv, select one blazar and prepare the observed BLR line luminosities and uncertainties for the MCMC analysis.
+All returned luminosities and uncertainties are in erg/s.
 """
 
 import numpy as np

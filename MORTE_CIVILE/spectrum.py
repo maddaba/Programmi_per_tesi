@@ -1,3 +1,10 @@
+"""
+MAIN A - Unified accretion spectrum
+
+Select the appropriate accretion regime (SS or ADAF) according to the dimensionless accretion rate and compute the corresponding
+spectral energy distribution.
+"""
+
 import numpy as np
 from SS import build_ss_spectrum
 from ADAF import build_adaf_spectrum
