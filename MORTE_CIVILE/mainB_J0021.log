@@ -1,0 +1,52 @@
+=================================================================
+MAIN B - MCMC ANALYSIS OF BLR EMISSION LINES
+Source: J0021.6-6835
+Theoretical grid: /home/maddaba/TESI/MORTE_CIVILE/Grid/grid_cloudy.fits
+Allow non-converged CLOUDY models: False
+Halpha: missing or non-positive detection
+CIII: missing or non-positive detection
+CIV: missing or non-positive detection
+HeII: not available in the observational catalogue
+MgII: missing or non-positive detection
+
+Observed emission lines:
+   line        L_obs    sigma_obs error_source luminosity_column error_column  flag
+ Hbeta 6.569277e+42 2.015364e+41     measured           Hb_norm  Hb_norm_unc   0.0
+Hdelta 1.343418e+42 9.248666e+40     measured           Hd_norm  Hd_norm_unc   0.0
+ADAF: 18 models, 12 usable nodes, 5 valid cells
+SS: 18 models, 17 usable nodes, 9 valid cells
+Available regimes: ADAF, SS
+Main A grid signature: c078b00b96bca1094a52d3d9e8b0f660608d4caf1a4446432d340ee9c53831ed
+ADAF: 5 valid interpolation cells
+SS: 9 valid interpolation cells
+/home/maddaba/TESI/MORTE_CIVILE/MCMC.py:212: UserWarning: Disconnected SS/ADAF domains: verify mode mixing before interpreting combined percentiles or regime fractions.
+  warnings.warn('Disconnected SS/ADAF domains: verify mode mixing before '
+  0%|          | 0/30 [00:00<?, ?it/s]100%|██████████| 30/30 [00:00<00:00, 309.75it/s]
+/home/maddaba/TESI/MORTE_CIVILE/MCMC.py:235: UserWarning: Chain too short for a reliable autocorrelation estimate
+  warnings.warn('Chain too short for a reliable autocorrelation estimate')
+/home/maddaba/TESI/MORTE_CIVILE/MCMC.py:237: UserWarning: Marginal median pair lies outside valid cells; do not use it as a physical model prediction.
+  warnings.warn('Marginal median pair lies outside valid cells; do not '
+
+POSTERIOR SUMMARY (logarithmic coordinates)
+logM = 9.01392 -0.35740 +0.11741
+logmdot = -1.85882 -0.61929 +0.78843
+M_BH [Msun] = 1.032575e+09 -5.791350e+08 +3.205149e+08
+mdot [dimensionless] = 1.384143e-02 -1.051564e-02 +7.119577e-02
+
+Highest-posterior retained sample: [ 9.13961626 -1.11906364]
+Regime: SS
+Chi-square at this sample: 1.278031809587473
+  line        L_obs    sigma_obs     L_theory  residual_sigma
+ Hbeta 6.569277e+42 2.015364e+41 6.530564e+42        0.192086
+Hdelta 1.343418e+42 9.248666e+40 1.240382e+42        1.114062
+Retained samples: 160
+Mean acceptance fraction: 0.35
+Autocorrelation time: None
+WARNING: marginal median pair is outside the valid grid.
+WARNING: disconnected regimes; combined intervals require mixing checks.
+Check chain convergence before using results for scientific inference.
+
+FITS saved: /home/maddaba/TESI/MORTE_CIVILE/MCMC_results/J0021.6-6835/20261204_102021_950752/results.fits
+Output directory: /home/maddaba/TESI/MORTE_CIVILE/MCMC_results/J0021.6-6835/20261204_102021_950752
+Execution time: 1.84 s
+MAIN B COMPLETED
