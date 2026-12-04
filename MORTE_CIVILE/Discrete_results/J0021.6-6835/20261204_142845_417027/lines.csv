@@ -1,0 +1,3 @@
+line,L_obs,sigma_obs,error_source,luminosity_column,error_column,flag,L_theory,residual_sigma
+Hbeta,6.569276815503828e+42,2.015364410093388e+41,measured,Hb_norm,Hb_norm_unc,0.0,5.1559951617464595e+42,7.0125365253020435
+Hdelta,1.3434179850070856e+42,9.248665865009211e+40,measured,Hd_norm,Hd_norm_unc,0.0,1.057808600579313e+42,3.088114422084683
