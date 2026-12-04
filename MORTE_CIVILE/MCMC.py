@@ -1,13 +1,7 @@
 """MAIN B - Bayesian inference of black-hole mass and accretion rate.
 
-Compare observed BLR line luminosities with the theoretical luminosities
-interpolated from Main A's completed FITS grid. The two free parameters
-are log10(M_BH / M_sun) and log10(mdot), with dimensionless mdot.
-
-This module implements independent Gaussian priors, a Gaussian likelihood
-and posterior sampling with emcee. The theoretical predictions are
-obtained by bilinear interpolation, not by Gaussian process regression.
-It does not execute CLOUDY, modify Main A, or write output files.
+Compare observed BLR line luminosities with the theoretical luminosities interpolated from Main A's completed FITS grid. The two free parameters are log10(M_BH / M_sun) and log10(mdot), with dimensionless mdot.
+This program implements independent Gaussian priors, a Gaussian likelihood and posterior sampling with emcee. 
 """
 
 import warnings

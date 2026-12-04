@@ -1,10 +1,8 @@
 """
 MAIN A - Theoretical grid of BLR emission-line luminosities
 
-This module orchestrates the calculation of a two-dimensional grid in
-log10(M_BH / M_sun) and log10(mdot), where mdot is dimensionless.
-For each grid point, it obtains the accretion spectrum, estimates the
-BLR radius and calls CLOUDY to calculate emission-line luminosities.
+This module orchestrates the calculation of a two-dimensional grid in log10(M_BH / M_sun) and log10(mdot), where mdot is dimensionless.
+For each grid point, it obtains the accretion spectrum, estimates the BLR radius and calls CLOUDY to calculate emission-line luminosities.
 
 Dependencies:
     config.py   : physical parameters, grid coordinates and file paths.
@@ -16,10 +14,7 @@ Output:
     Grid/grid_cloudy_partial.fits : checkpoint during calculation.
     Grid/Cloudy_runs/             : individual CLOUDY simulation files.
 
-Main A can extend a verified previous grid without repeating saved models.
-Main A does not read observational data or perform MCMC inference.
-A complete grid contains all requested parameter combinations; it is
-not necessarily fully converged if require_convergence is False.
+
 """
 
 # Numerical operations, elapsed-time measurements and source-file hashing.
