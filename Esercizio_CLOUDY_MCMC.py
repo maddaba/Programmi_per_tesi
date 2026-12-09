@@ -1,7 +1,8 @@
 # %%
-# MCMC + CLOUDY C25: modello diretto, due parametri liberi.
+# MCMC + CLOUDY C25: modello diretto, due parametri liberi, raggio Bentz (2006).
 from pathlib import Path
 import tempfile
+import time
 import json
 import matplotlib.pyplot as plt
 import emcee
@@ -24,7 +25,7 @@ RYD_ERG = 13.605693122994 * 1.602176634e-12
 
 ROOT = Path.cwd()
 CLOUDY_EXE = Path('/home/maddaba/c25.00/source/cloudy.exe')
-OUTPUT_DIR = ROOT / 'MCMC_CLOUDY_runs'
+OUTPUT_DIR = ROOT / 'MCMC_CLOUDY_runs_Bentz'
 
 
 # Parametri BLR fissi
@@ -227,7 +228,7 @@ def build_ss_spectrum(
         * planck_function
     )
 
-    integrated_intensity = np.trapezoid(
+    integrated_intensity = np.trapz(
         integrand,
         radius_grid,
         axis=1
@@ -1104,7 +1105,7 @@ def save_sed(nu, lnu, path):
     nu, lnu = nu[ix], lnu[ix]
     if len(nu) < 3 or np.any(np.diff(nu) <= 0):
         raise ValueError('SED non valida')
-    lint = float(np.trapezoid(lnu, nu))
+    lint = float(np.trapz(lnu, nu))
     if not np.isfinite(lint) or lint <= 0:
         raise ValueError('Luminosita integrata non valida')
     with path.open('w') as f:
@@ -1736,11 +1737,10 @@ def print_mcmc_diagnostics(
 # %%
 CFG.update({
     "file_linee": "Tab_completa_revisione.csv",
-    "label_target": "J152422.56",  # modificare con la label esatta nel CSV
-    "exclude_lines": ["Hd"],
+    "label_target": "J0021.6-6835",  # modificare con la label esatta nel CSV
+    "exclude_lines": ["Hg"],
     "rel_err": 0.05,
     "luminosity_scale": 1e42,
-    # Prior originali del secondo programma: verificare per NGC4151.
     "prior_logm_mu": 8.6, "prior_logm_sigma": 0.6,
     "prior_logmdot_mu": -1.9, "prior_logmdot_sigma": 0.4,
     "guess_logm": np.log10(1e9),
@@ -1749,11 +1749,12 @@ CFG.update({
     "bounds_logm": (5., 12.), "bounds_logmdot": (-5., 0.),
     "nwalkers": 8, "nsteps": 30, "burn_in": 10, "thin": 1,
     "random_seed": 42,
-    # 'original': Ldisk = mdot Ledd in entrambi i regimi, come primo script.
-    # 'sed': Ldisk = integrale Lnu (anche ADAF), scelta alternativa.
-    "radius_mode": "original",
-    "iterate_command": "iterate",
-    "timeout_s": 600,
+    # Bentz et al. (2006), Table 2, GaussFit, sample C, Hbeta.
+    "bentz_K": -21.2,
+    "bentz_alpha": 0.518,
+    "iterate_command": "iterate to convergence", ###################################################################################
+    "timeout_s": 1800,   #max simulaz singola: 30 minuti
+    "heartbeat_s": 5,
 })
 
 
@@ -1782,16 +1783,92 @@ def prepare_observations(cfg):
     return obs.reset_index(drop=True)
 
 
+def compute_bentz_radius(nu, lnu, cfg):
+    """Return L_5100 [erg/s] and R_BLR [cm] from Bentz et al. (2006).
+
+    Linear interpolation of L_nu at the rest-frame frequency of 5100 A.
+    log10(R_BLR / light-day) = K + alpha * log10(L_5100 / (erg/s)).
+    """
+    nu = np.asarray(nu, dtype=float)
+    lnu = np.asarray(lnu, dtype=float)
+    good = np.isfinite(nu) & np.isfinite(lnu) & (nu > 0) & (lnu > 0)
+    nu, lnu = nu[good], lnu[good]
+    order = np.argsort(nu)
+    nu, lnu = nu[order], lnu[order]
+    nu_5100 = c / (5100.0 * 1e-8)
+    if len(nu) < 2 or np.any(np.diff(nu) <= 0):
+        raise ValueError('SED non valida per interpolazione a 5100 A')
+    if not nu[0] <= nu_5100 <= nu[-1]:
+        raise ValueError('5100 A fuori dalla griglia spettrale')
+    lnu_5100 = np.interp(nu_5100, nu, lnu)
+    L_5100 = float(nu_5100 * lnu_5100)
+    if not np.isfinite(L_5100) or L_5100 <= 0:
+        raise ValueError('L_5100 non valida')
+    log_r_ld = cfg['bentz_K'] + cfg['bentz_alpha'] * np.log10(L_5100)
+    radius = float(10.**log_r_ld * c * 86400.)
+    if not np.isfinite(radius) or radius <= 0:
+        raise ValueError('R_BLR Bentz non valido')
+    return L_5100, radius
+
+
+# Monitoring only: no changes to the physical model or posterior.
+START_TIME = time.monotonic()
+PHASE = "START"
+N_MODEL = 0
+N_CLOUDY = 0
+N_POSTERIOR = 0
+
+
+def progress(message):
+    elapsed = time.monotonic() - START_TIME
+    print(f"[{time.strftime('%H:%M:%S')} | +{elapsed:.1f}s | {PHASE}] {message}", flush=True)
+
+
+def run_cloudy_monitored(directory, cfg):
+    global N_CLOUDY
+    N_CLOUDY += 1
+    start = time.monotonic()
+    progress(f"CLOUDY #{N_CLOUDY}: avvio (timeout {cfg['timeout_s']} s)")
+    with subprocess.Popen([str(CLOUDY_EXE), '-r', 'model'], cwd=directory,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as proc:
+        try:
+            while True:
+                remaining = cfg['timeout_s'] - (time.monotonic() - start)
+                if remaining <= 0:
+                    raise subprocess.TimeoutExpired(proc.args, cfg['timeout_s'])
+                try:
+                    stdout, stderr = proc.communicate(timeout=min(cfg['heartbeat_s'], remaining))
+                    break
+                except subprocess.TimeoutExpired:
+                    #out = directory / 'model.out'
+                    #size = out.stat().st_size if out.exists() else 0
+                    #progress(f"CLOUDY #{N_CLOUDY} ancora in esecuzione: {time.monotonic()-start:.1f} s; model.out: {size} byte")
+                    pass
+        except BaseException:
+            proc.kill()
+            proc.communicate()
+            progress(f"CLOUDY #{N_CLOUDY}: interrotto")
+            raise
+        result = subprocess.CompletedProcess(proc.args, proc.returncode, stdout, stderr)
+    progress(f"CLOUDY #{N_CLOUDY}: processo terminato in {time.monotonic()-start:.1f} s; codice={result.returncode}")
+    return result
+
+
 def predict_lines_from_cloudy(theta, names, cfg, keep=False):
+    global N_MODEL
+    N_MODEL += 1
+    progress(f"Modello #{N_MODEL}: logM={theta[0]:.5f}, logmdot={theta[1]:.5f}")
+    progress("Calcolo spettro " + ("ADAF" if theta[1] < cfg['logmdot_switch'] else "SS"))
     logm, logmdot = theta
     mass, mdot = 10.**logm, 10.**logmdot
     nu, lnu, _, info = build_unified_spectrum(logm, logmdot, cfg)
     with tempfile.TemporaryDirectory(prefix='cloudy_', dir=OUTPUT_DIR) as tmp:
         directory = Path(tmp)
+        progress("Spettro calcolato: scrittura SED e raggio Bentz")
         lint = save_sed(nu, lnu, directory/'model.sed')
-        ldisk = mdot * 1.3e38 * mass if cfg['radius_mode'] == 'original' else lint
-        lbol = 2 * ldisk
-        radius = 1e17 * np.sqrt(lbol/2e45)
+        L_5100, radius = compute_bentz_radius(nu, lnu, cfg)
+        print(f'{info["regime"]}: M={mass:.3e}, mdot={mdot:.3e}, '
+              f'L_5100={L_5100:.6e} erg/s, R_BLR={radius:.6e} cm', flush=True)
         logr = float(f'{np.log10(radius):.12f}')
         commands = ['title MCMC CLOUDY', 'table SED "model.sed"',
                     f'luminosity total {np.log10(lint):.9f}', f'radius {logr:.12f}',
@@ -1800,67 +1877,154 @@ def predict_lines_from_cloudy(theta, names, cfg, keep=False):
                     'save last lines intensity "model.int" emergent column all',
                     'save last lines labels "model.labels"', 'database print', 'print citation']
         (directory/'model.in').write_text('\n'.join(commands)+'\n')
-        run = subprocess.run([str(CLOUDY_EXE), '-r', 'model'], cwd=directory,
-                             capture_output=True, text=True, timeout=cfg['timeout_s'])
+        run = run_cloudy_monitored(directory, cfg)
         out = directory/'model.out'
         text = out.read_text(errors='replace') if out.exists() else ''
         if run.returncode or 'Cloudy exited OK' not in text:
             raise RuntimeError('CLOUDY failed: '+run.stderr[-1000:]+text[-2000:])
         if 'another iteration is needed' in text.lower():
             raise RuntimeError('CLOUDY non convergente: aumentare iterate_command')
+        progress('CLOUDY convergente: lettura model.int')
         df = parse_intensita_cloudy(directory/'model.int')
         area = 4*np.pi*(10.**logr)**2
         scale = COVERING_FACTOR if APPLY_CF_TO_INTENSITY else 1.
         values = np.array([extract_line(df, n, LINES[n])*area*scale for n in names])
         if not np.isfinite(values).all() or (values < 0).any():
             raise ValueError('Luminosita CLOUDY non valide')
-        meta = dict(MASS=mass, MDOT=mdot, L_DISK=ldisk, LBOL=lbol, L_SED=lint,
-                    R_BLR=10.**logr, regime=info['regime'])
+        meta = dict(MASS=mass, MDOT=mdot, L_5100=L_5100, L_SED=lint,
+                    R_BLR=10.**logr, regime=info['regime'],
+                    bentz_K=cfg['bentz_K'], bentz_alpha=cfg['bentz_alpha'])
         if keep:
             import shutil
             dest = Path(tempfile.mkdtemp(prefix='best_', dir=OUTPUT_DIR))
             shutil.copytree(directory, dest, dirs_exist_ok=True)
             (dest/'parameters.json').write_text(json.dumps(meta, indent=2))
+        for name, value in zip(names, values):
+            progress(f"{name}: L_mod={value:.6e} erg/s")
+        progress(f"Modello #{N_MODEL} completato")
         return values, meta
 
 
 def log_posterior(theta, obs, cfg):
+    global N_POSTERIOR
+    N_POSTERIOR += 1
+    progress(f"Valutazione posterior #{N_POSTERIOR}")
     if not all(lo <= x <= hi for x,(lo,hi) in zip(theta,[cfg['bounds_logm'],cfg['bounds_logmdot']])):
+        progress("Proposta fuori bounds: rifiutata")
         return -np.inf
     prior = log_prior(theta, cfg)
     if not np.isfinite(prior):
         return -np.inf
-    # Non nascondere errori di CLOUDY o parsing: interrompere il fit.
+    
     try:
-        model, _ = predict_lines_from_cloudy(theta, obs.line_name.tolist(), cfg)
+        model, _ = predict_lines_from_cloudy(
+            theta, obs.line_name.tolist(), cfg
+        )
+
     except RuntimeError as exc:
-        if str(exc).startswith('Root did not converge'):
-            with (OUTPUT_DIR/'root_failures.log').open('a') as f:
+
+        error_message = str(exc)
+
+        logM, logmdot = theta
+
+        # 1. ADAF root not converged
+        if error_message.startswith("Root did not converge"):
+
+            tag = "ADAF ROOT NON CONVERGENTE"
+            reason = "ADAF root convergence failure"
+
+        # 2. CLOUDY global iterations not converged
+        elif error_message.startswith("CLOUDY non convergente"):
+
+            tag = "CLOUDY NON CONVERGENTE"
+            reason = "Global iteration convergence failure"
+
+        # 3. CLOUDY internal ionization solver failure
+        elif (
+            error_message.startswith("CLOUDY failed")
+            and "nPres2Ioniz exceeds limPres2Ioniz" in error_message
+        ):
+
+            tag = "CLOUDY NON CONVERGENTE"
+            reason = "Internal ionization solver limit exceeded"
+
+        # Unexpected errors: stop the program
+        else:
+            raise
+
+        # Print warning
+        print(
+            f"[{tag}] "
+            f"logM={logM:.5f}; "
+            f"logmdot={logmdot:.5f}; "
+            f"M={10**logM:.4e} Msun; "
+            f"mdot={10**logmdot:.4e}; "
+            f"Motivo: {reason}. "
+            "Proposta rifiutata. MCMC continua.",
+            flush=True
+        )
+
+        # Save failed parameter combinations
+        with (OUTPUT_DIR / "convergence_failures.log").open("a") as f:
+
+            f.write(
+                f"{tag}; "
+                f"logM={logM:.10f}; "
+                f"logmdot={logmdot:.10f}; "
+                f"M={10**logM:.6e}; "
+                f"mdot={10**logmdot:.6e}; "
+                f"reason={reason}\n"
+            )
+
+        # Reject proposal without stopping MCMC
+        return -np.inf
+
+        # CLOUDY convergence failure
+        if str(exc).startswith('CLOUDY non convergente'):
+
+            print(
+                f"CLOUDY non convergente per {theta}: "
+                "proposta rifiutata",
+                flush=True
+            )
+
+            with (OUTPUT_DIR/'cloudy_failures.log').open('a') as f:
                 f.write(f'{theta}: {exc}\n')
+
             return -np.inf
+
         raise
     sigma = obs.sigma_L.to_numpy()
     residual = (obs.L_line_obs.to_numpy()-model)/sigma
-    return prior - .5*np.sum(residual**2 + 2*np.log(sigma)+np.log(2*np.pi))
+    posterior = prior - .5*np.sum(residual**2 + 2*np.log(sigma)+np.log(2*np.pi))
+    progress(f"chi2={np.sum(residual**2):.5g}; log_prior={prior:.5g}; log_posterior={posterior:.5g}")
+    return posterior
 
 
 def main(cfg=CFG):
+    global START_TIME, PHASE, N_MODEL, N_CLOUDY, N_POSTERIOR
+    START_TIME = time.monotonic()
+    N_MODEL = N_CLOUDY = N_POSTERIOR = 0
+    PHASE = "PREPARAZIONE"
+    progress(f"Sorgente: {cfg['label_target']}; walkers={cfg['nwalkers']}; steps={cfg['nsteps']}")
     if not CLOUDY_EXE.is_file():
         raise FileNotFoundError(CLOUDY_EXE)
     OUTPUT_DIR.mkdir(exist_ok=True, parents=True)
-    if cfg['radius_mode'] not in ('original','sed'):
-        raise ValueError('radius_mode non valido')
     obs = prepare_observations(cfg)
     print(obs.to_string(index=False))
     center = [cfg['guess_logm'],cfg['guess_logmdot']]
+    PHASE = "TEST INIZIALE"
     print('Test iniziale CLOUDY:', predict_lines_from_cloudy(center, obs.line_name.tolist(), cfg, keep=True))
     rng = np.random.default_rng(cfg['random_seed'])
     np.random.seed(cfg['random_seed'])
+    PHASE = "INIZIALIZZAZIONE"
     positions = []
-    for _ in range(1000):
+    for attempt in range(1000):
+        progress(f"Tentativo {attempt+1}: walkers validi {len(positions)}/{cfg['nwalkers']}")
         theta = rng.normal(center,[cfg['spread_logm'],cfg['spread_logmdot']])
         if np.isfinite(log_posterior(theta,obs,cfg)):
             positions.append(theta)
+            progress(f"Walker valido {len(positions)}/{cfg['nwalkers']}")
         if len(positions)==cfg['nwalkers']:
             break
     if len(positions)!=cfg['nwalkers']:
@@ -1870,7 +2034,13 @@ def main(cfg=CFG):
     backend = emcee.backends.HDFBackend(str(OUTPUT_DIR/'chain.h5'))
     backend.reset(cfg['nwalkers'],2)
     sampler = emcee.EnsembleSampler(cfg['nwalkers'],2,log_posterior,args=(obs,cfg),backend=backend)
-    sampler.run_mcmc(np.array(positions),cfg['nsteps'],progress=True)
+    PHASE = "MCMC"
+    progress("Avvio campionamento; prima valutazione delle posizioni iniziali")
+    for step, state in enumerate(sampler.sample(np.array(positions), iterations=cfg['nsteps'], progress=False), 1):
+        progress(f"STEP {step}/{cfg['nsteps']} completato ({100*step/cfg['nsteps']:.1f}%); "
+                 f"acceptance media={np.mean(sampler.acceptance_fraction):.3f}; CLOUDY avviati={N_CLOUDY}")
+        PHASE = f"MCMC step {step+1}/{cfg['nsteps']}" if step < cfg['nsteps'] else "POSTERIOR"
+    progress("Campionamento completato: estrazione posterior")
     samples = sampler.get_chain(discard=cfg['burn_in'],thin=cfg['thin'],flat=True)
     lp = sampler.get_log_prob(discard=cfg['burn_in'],thin=cfg['thin'],flat=True)
     valid = np.isfinite(lp) & np.isfinite(samples).all(axis=1)
@@ -1880,6 +2050,7 @@ def main(cfg=CFG):
     pd.DataFrame(samples,columns=['logM','logmdot']).assign(log_posterior=lp).to_csv(OUTPUT_DIR/'posterior.csv',index=False)
     (OUTPUT_DIR/'summary.json').write_text(json.dumps(summary,indent=2))
     for label,theta in [('median',np.median(samples,axis=0)),('MAP_sample',samples[np.argmax(lp)])]:
+        PHASE = f"VERIFICA {label}"
         model,meta = predict_lines_from_cloudy(theta,obs.line_name.tolist(),cfg,keep=True)
         check = obs.assign(L_line_mod=model)
         check['residual_sigma'] = (check.L_line_obs-model)/check.sigma_L
@@ -1887,10 +2058,18 @@ def main(cfg=CFG):
         check.to_csv(OUTPUT_DIR/f'comparison_{label}.csv',index=False)
         print(label,meta,'chi2=',check.chi2_line.sum())
         print(check.to_string(index=False))
+    PHASE = "RISULTATI"
+    progress(f"File salvati in {OUTPUT_DIR}; modelli={N_MODEL}; CLOUDY avviati={N_CLOUDY}; posterior={N_POSTERIOR}")
     print_mcmc_diagnostics(sampler,cfg)
+    progress("Visualizzazione trace plot e corner plot (chiudere le finestre per proseguire)")
     plot_emcee_trace(sampler,cfg,title=cfg['label_target'])
     plot_emcee_corner(samples,cfg,title=cfg['label_target'])
     return dict(sampler=sampler,flat_samples=samples,summary=summary,df_observed=obs)
 
 if __name__ == '__main__':
-    fit_results = main()
+    try:
+        fit_results = main()
+        progress('FINE PROGRAMMA')
+    except BaseException as exc:
+        progress(f'PROGRAMMA INTERROTTO: {type(exc).__name__}: {exc}')
+        raise
