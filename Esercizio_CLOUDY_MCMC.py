@@ -1979,21 +1979,7 @@ def log_posterior(theta, obs, cfg):
         # Reject proposal without stopping MCMC
         return -np.inf
 
-        # CLOUDY convergence failure
-        if str(exc).startswith('CLOUDY non convergente'):
-
-            print(
-                f"CLOUDY non convergente per {theta}: "
-                "proposta rifiutata",
-                flush=True
-            )
-
-            with (OUTPUT_DIR/'cloudy_failures.log').open('a') as f:
-                f.write(f'{theta}: {exc}\n')
-
-            return -np.inf
-
-        raise
+        
     sigma = obs.sigma_L.to_numpy()
     residual = (obs.L_line_obs.to_numpy()-model)/sigma
     posterior = prior - .5*np.sum(residual**2 + 2*np.log(sigma)+np.log(2*np.pi))
