@@ -1,5 +1,4 @@
-# %%
-# MCMC + CLOUDY C25: modello diretto, due parametri liberi, raggio Bentz (2006).
+
 from pathlib import Path
 import tempfile
 import os
@@ -10,6 +9,8 @@ from functools import partial
 import fcntl
 import time
 import json
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import emcee
 import corner
@@ -1252,7 +1253,7 @@ def extract_line(df, name, specification):
 
 
 
-# %%
+
 def find_column(df, possible_names, required=True):
     """
     Search for a column name among several allowed alternatives.
@@ -1606,7 +1607,12 @@ def plot_emcee_trace(
     figure.suptitle(title)
 
     plt.tight_layout()
-    plt.show()
+    figure.savefig(
+        OUTPUT_DIR / "trace_plot.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+    plt.close(figure)
 
 
 def plot_emcee_corner(
@@ -1684,7 +1690,12 @@ def plot_emcee_corner(
         y=1.02
     )
 
-    plt.show()
+    figure.savefig(
+        OUTPUT_DIR / "corner_plot.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+    plt.close(figure)
 
 
 def print_mcmc_diagnostics(
@@ -1742,10 +1753,10 @@ def print_mcmc_diagnostics(
 
 
 
-# %%
+
 CFG.update({
     "file_linee": "Tab_nuova.csv",
-    "label_target": "RMID_17",  # modificare con la label esatta nel CSV
+    "label_target": "RMID_17",  
     "exclude_lines": [],
     "rel_err": 0.05,
     "luminosity_scale": 1e42,
@@ -1757,7 +1768,7 @@ CFG.update({
     "bounds_logm": (5., 12.), "bounds_logmdot": (-5., 0.),
     "nwalkers": 8, "nsteps": 30, "burn_in": 10, "thin": 1,
     "random_seed": 42,
-    # Bentz et al. (2006), Table 2, GaussFit, sample C, Hbeta.
+    # Bentz et al. (2006)
     "bentz_K": -21.2,
     "bentz_alpha": 0.518,
     "iterate_command": "iterate to convergence max=10",
